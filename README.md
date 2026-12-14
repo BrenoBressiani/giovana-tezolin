@@ -1,19 +1,17 @@
-# Giovana Tezolin — Candidata à CIPA+A (Marília Nutri) | Opção 3
+# Giovana Tezolin — Candidata à CIPA • Marília Nutri (Opção 3)
 
-Landing page de campanha mobile-first com estética **Moderna, Dinâmica & Mobile-Story** para a candidatura de **Giovana Tezolin** à **CIPA+A** (Comissão Interna de Prevenção de Acidentes e de Assédio) na **Marília Nutri** (Ji-Paraná/RO — *O Norte Verdadeiro da Pecuária*).
+Landing page enxuta de campanha mobile-first inspirada diretamente no santinho de **Giovana Tezolin** (Setor Qualidade), candidata à **CIPA** na **Marília Nutri**.
 
-## Conceito & Arquitetura
+## Estrutura em 4 Seções
 
-- **Hero Claro com Forma Orgânica + Navegação Rápida Sticky**: retrato da Giovana ancorado na base do hero com logos Marília Nutri e CIPA equilibradas no topo e barra de atalhos sticky (`Quem sou · Atuação · CIPA+A · Apoiar`) controlada por `IntersectionObserver`.
-- **Story Switcher Interativo ("Giovana em 30 segundos")**: 4 stories navegáveis com um toque (`Quem sou`, `Por que CIPA?`, `Meu foco`, `Nossa cultura`), barra de progresso segmentada e controles para polegar (`>= 48px`).
-- **Linha do Tempo Visual ("Como vou atuar no mandato")**: 4 etapas escaneáveis em 5 segundos (`Ouvir cada colega`, `Mapear riscos reais`, `Construir soluções viáveis`, `Acompanhar e dar retorno`).
-- **Bloco Dual CIPA+A**: destaque lado a lado (empilhado no mobile) entre **Prevenção de Acidentes** e **Prevenção ao Assédio & Ambiente Saudável**.
-- **Enquete/Checklist Interativo**: seleção de prioridades do dia a dia (`Escuta ativa`, `Sinalização e prevenção`, `Ergonomia`, `Clima de respeito`) com geração dinâmica de mensagem de apoio, compartilhamento no WhatsApp e cópia com toast.
-- **Dock Inferior Mobile**: acesso rápido com uma mão para compartilhar no WhatsApp e copiar o link da campanha.
+1. **Hero Inspirado no Santinho**: logos CIPA e Marília Nutri no topo, título forte **GIOVANA TEZOLIN**, selo estático **SETOR QUALIDADE**, bio (*"Estudante de Agronomia, com vontade de cuidar de quem trabalha."*) e retrato recortado ancorado sobre a faixa ondulada verde CIPA com o slogan **"TODOS TÊM VOZ — Basta alguém para ouvi-las!"**.
+2. **3 Cards Clicáveis Curtos**: navegação direta em uma linha (`Quem sou` · `Propostas` · `Na CIPA`) alternando um card único e enxuto.
+3. **3 Compromissos Rápidos + Cultura**: escuta aberta em todos os turnos, prevenção simples no dia a dia, ambiente seguro e respeitoso, acompanhados da frase de cultura da Marília Nutri.
+4. **Fechamento & Apoio**: chamada *"Vote Giovana Tezolin — CIPA Marília Nutri"*, botão **Compartilhar no WhatsApp** (`navigator.share` com fallback `wa.me`), link discreto **Copiar link** com toast e botão flutuante discreto exibido após rolar além do hero.
 
 ## Stack
 
-- HTML5 semântico
+- HTML5 semântico (`index.html`)
 - Vanilla CSS (`style.css`) com Google Fonts (`Bricolage Grotesque` + `DM Sans`)
 - Vanilla JavaScript (`script.js`)
 - Publicação estática via GitHub Pages (`.nojekyll`)
