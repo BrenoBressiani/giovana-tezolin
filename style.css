@@ -744,20 +744,19 @@ a {
 
 .pillar-card {
   position: relative;
-  overflow: hidden;
   border-radius: var(--radius-xl);
-  padding: 1.75rem 1.25rem 1.5rem;
-  border: 1px solid var(--border-subtle);
+  padding: 1.625rem 1.25rem 1.5rem;
+  border: 1.5px solid var(--border-subtle);
   box-shadow: var(--shadow-sm);
 }
 
 .pillar-card::before {
   content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
+  display: block;
+  width: 56px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
 }
 
 .pillar-card--safety {
@@ -1105,6 +1104,18 @@ a {
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--border-subtle);
   box-shadow: 0 -8px 24px rgba(22, 32, 27, 0.08);
+  opacity: 0;
+  transform: translateY(110%);
+  pointer-events: none;
+  visibility: hidden;
+  transition: transform 0.22s ease, opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.mobile-dock.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  visibility: visible;
 }
 
 .dock-btn {

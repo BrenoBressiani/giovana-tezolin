@@ -118,30 +118,49 @@
     });
   }
 
+  const syncActiveNavFromScroll = () => {
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 48) {
+      setActiveNav('apoiar');
+      return;
+    }
+
+    const anchorY = 140;
+    let activeId = observedSections[0] ? observedSections[0].id : null;
+    for (const section of observedSections) {
+      if (section.getBoundingClientRect().top <= anchorY) {
+        activeId = section.id;
+      }
+    }
+    if (activeId) {
+      setActiveNav(activeId);
+    }
+  };
+
   if ('IntersectionObserver' in window && observedSections.length > 0) {
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveNav(visible[0].target.id);
+        if (entries.some((entry) => entry.isIntersecting)) {
+          syncActiveNavFromScroll();
         }
       },
       {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.35, 0.6]
+        rootMargin: '-120px 0px -55% 0px',
+        threshold: 0
       }
     );
 
     observedSections.forEach((section) => observer.observe(section));
 
+    let navTicking = false;
     window.addEventListener(
       'scroll',
       () => {
-        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 48) {
-          setActiveNav('apoiar');
-        }
+        if (navTicking) return;
+        navTicking = true;
+        window.requestAnimationFrame(() => {
+          syncActiveNavFromScroll();
+          navTicking = false;
+        });
       },
       { passive: true }
     );
@@ -153,6 +172,42 @@
       if (targetId) setActiveNav(targetId);
     });
   });
+
+  /* ---------------------------------------------------------
+     1b. Mobile Bottom Dock: reveal only after scrolling past hero
+     --------------------------------------------------------- */
+  const heroEl = document.querySelector('.hero');
+  const mobileDockEl = document.querySelector('.mobile-dock');
+
+  if (heroEl && mobileDockEl) {
+    const syncDockVisibility = (visible) => {
+      mobileDockEl.classList.toggle('is-visible', visible);
+      mobileDockEl.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    };
+
+    syncDockVisibility(false);
+
+    if ('IntersectionObserver' in window) {
+      const heroObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            syncDockVisibility(!entry.isIntersecting && window.scrollY > 80);
+          });
+        },
+        { threshold: 0.15 }
+      );
+      heroObserver.observe(heroEl);
+    } else {
+      window.addEventListener(
+        'scroll',
+        () => {
+          const heroBottom = heroEl.getBoundingClientRect().bottom;
+          syncDockVisibility(heroBottom < 60);
+        },
+        { passive: true }
+      );
+    }
+  }
 
   /* ---------------------------------------------------------
      2. Story Switcher ("Giovana em 30 segundos")
