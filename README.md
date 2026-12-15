@@ -14,4 +14,4 @@ Landing page enxuta de campanha mobile-first para **Giovana Tezolin** (Setor Qua
 - HTML5 semântico (`index.html`)
 - Vanilla CSS (`style.css`) com Google Fonts (`Outfit`, `Bricolage Grotesque`, `DM Sans`)
 - Vanilla JavaScript (`script.js`)
-- Publicação estática via GitHub Pages (`.nojekyll`)
+- Publicação estática na Vercel (`https://giovana-tezolin.vercel.app/`)

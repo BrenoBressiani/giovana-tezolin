@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const CAMPAIGN_URL = 'https://brenobressiani.github.io/giovana-tezolin3/';
+  const CAMPAIGN_URL = 'https://giovana-tezolin.vercel.app/';
 
   /* ---------------------------------------------------------
      Toast helper
