@@ -179,7 +179,7 @@ ol {
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: 16px;
   align-items: end;
 }
 
@@ -224,38 +224,6 @@ ol {
   line-height: 1.48;
   color: #E6EDF5;
   max-width: 34ch;
-}
-
-.hero-actions {
-  margin-top: 4px;
-}
-
-.btn-hero {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 20px;
-  border-radius: 10px;
-  background: var(--cipa-green-bright);
-  color: #061C10;
-  font-family: var(--font-hero);
-  font-weight: 700;
-  font-size: 1rem;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: transform var(--transition-fast), background-color var(--transition-fast);
-}
-
-.btn-hero:hover {
-  background: #27DB7F;
-}
-
-.btn-hero:active {
-  transform: translateY(1px);
 }
 
 .hero-portrait-stage {
@@ -358,42 +326,8 @@ ol {
 }
 
 /* =========================================================
-   2. CONHEÇA EM UM TOQUE (2 ABAS: QUEM SOU · PROPOSTAS)
+   2. QUEM SOU
    ========================================================= */
-.topic-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin-bottom: 0.875rem;
-}
-
-.topic-tab {
-  min-height: 48px;
-  padding: 0.5rem 0.75rem;
-  border-radius: 14px;
-  border: 1.5px solid var(--border-soft);
-  background-color: var(--bg-white);
-  color: var(--ink-primary);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  line-height: 1.2;
-  cursor: pointer;
-  white-space: nowrap;
-  text-align: center;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-}
-
-.topic-tab:hover {
-  border-color: var(--cipa-green);
-  background-color: var(--bg-sage);
-}
-
-.topic-tab.is-active {
-  background-color: var(--cipa-green);
-  border-color: var(--cipa-green);
-  color: var(--bg-white);
-}
-
 .topic-card {
   position: relative;
   background-color: var(--bg-sage);
@@ -401,7 +335,6 @@ ol {
   border-radius: 18px;
   padding: 1.125rem 1.125rem;
   box-shadow: var(--shadow-card);
-  transition: opacity 0.16s ease;
 }
 
 .topic-card::before {
@@ -412,10 +345,6 @@ ol {
   border-radius: 999px;
   background-color: var(--cipa-green);
   margin-bottom: 0.65rem;
-}
-
-.topic-card.is-switching {
-  opacity: 0.55;
 }
 
 .topic-headline {
@@ -449,30 +378,6 @@ ol {
   height: 7px;
   border-radius: 50%;
   background-color: var(--cipa-green);
-}
-
-.topic-points--proposals {
-  gap: 0.75rem;
-}
-
-.topic-proposal-item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.topic-proposal-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1rem;
-  line-height: 1.3;
-  color: var(--ink-primary);
-}
-
-.topic-proposal-text {
-  font-size: 0.96875rem;
-  line-height: 1.45;
-  color: var(--ink-secondary);
 }
 
 /* =========================================================
@@ -762,11 +667,6 @@ ol {
     padding: 1.625rem 2rem;
   }
 
-  .topic-points--proposals {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.125rem 1.5rem;
-  }
-
   .footer-logo--cipa img,
   .footer-logo--marilia img {
     height: 42px;
@@ -810,7 +710,8 @@ ol {
   }
 
   .hero-copy {
-    padding-block: 36px 48px;
+    align-self: center;
+    padding-block: 44px 56px;
     gap: 10px;
   }
 
