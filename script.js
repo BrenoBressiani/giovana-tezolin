@@ -2,9 +2,9 @@
   'use strict';
 
   const CAMPAIGN_URL = 'https://brenobressiani.github.io/giovana-tezolin3/';
-  const SHARE_TITLE = 'Giovana Tezolin — Candidata à CIPA • Marília Nutri';
+  const SHARE_TITLE = 'Giovana Tezolin | Candidata à CIPA na Marília Nutri';
   const SHARE_TEXT =
-    'Vote Giovana Tezolin — CIPA Marília Nutri! Setor Qualidade. Todos têm voz — basta alguém para ouvi-las!';
+    'Vote Giovana Tezolin na CIPA da Marília Nutri! Todos têm voz, basta alguém para ouvi-las!';
 
   const TOPICS = [
     {

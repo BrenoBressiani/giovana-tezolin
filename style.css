@@ -135,7 +135,7 @@ ol {
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 12px;
   margin-bottom: 14px;
 }
@@ -174,28 +174,6 @@ ol {
   height: 20px;
   background: var(--mist-300);
   flex-shrink: 0;
-}
-
-.nav-jump {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 18px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--bg-white);
-  font-family: var(--font-hero);
-  font-weight: 600;
-  font-size: 0.9375rem;
-  text-decoration: none;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.nav-jump:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .hero-grid {
@@ -286,8 +264,8 @@ ol {
   justify-content: center;
   align-items: flex-end;
   width: 100%;
-  min-height: 255px;
-  padding-top: 6px;
+  min-height: 300px;
+  padding-top: 8px;
   overflow: hidden;
 }
 
@@ -296,11 +274,11 @@ ol {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: min(296px, 84%);
+  width: min(330px, 90%);
   height: 88%;
   background: radial-gradient(ellipse 80% 78% at 50% 42%, #1E385D 0%, #142742 75%, #0F2036 100%);
-  border-top-left-radius: 160px;
-  border-top-right-radius: 160px;
+  border-top-left-radius: 175px;
+  border-top-right-radius: 175px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   z-index: 0;
 }
@@ -316,7 +294,7 @@ ol {
 .portrait-img {
   width: auto;
   height: auto;
-  max-height: 268px;
+  max-height: 315px;
   object-fit: contain;
   object-position: bottom center;
 }
@@ -840,15 +818,15 @@ ol {
   }
 
   .hero-portrait-stage {
-    min-height: 380px;
+    min-height: 415px;
   }
 
   .portrait-backdrop {
-    width: min(360px, 90%);
+    width: min(395px, 94%);
   }
 
   .portrait-img {
-    max-height: 400px;
+    max-height: 440px;
   }
 
   .commitments-rows {
