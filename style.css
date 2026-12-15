@@ -1,22 +1,32 @@
 :root {
+  /* Hero azul-marinho (idêntico ao Site 2) */
+  --navy-950: #0B1626;
+  --navy-900: #112138;
+  --cipa-green-bright: #1EC973;
+  --marilia-red: #D61F26;
+
+  /* Base clara do Site 3 */
   --bg-white: #FFFFFF;
   --bg-sage: #F2F8F4;
-
   --cipa-green: #005A2B;
   --cipa-green-hover: #004722;
   --cipa-fresh: #4EB334;
 
   --ink-primary: #16201B;
   --ink-secondary: #3A4B42;
+  --ink-on-dark: #F8FAFC;
 
   --border-soft: rgba(0, 90, 43, 0.14);
   --border-subtle: rgba(22, 32, 27, 0.12);
+  --mist-300: #CFD9E5;
 
   --shadow-card: 0 6px 20px rgba(0, 90, 43, 0.06);
   --shadow-btn: 0 6px 16px rgba(0, 90, 43, 0.2);
 
+  --font-hero: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -40,6 +50,7 @@ html {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -48,26 +59,43 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-size: 1rem;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--ink-primary);
   background-color: var(--bg-white);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+img,
+picture,
+svg {
   display: block;
+  max-width: 100%;
 }
 
-button {
+button,
+a {
   font-family: inherit;
   font-size: inherit;
 }
 
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
 :focus-visible {
-  outline: 3px solid var(--cipa-fresh);
+  outline: 3px solid var(--cipa-green-bright);
   outline-offset: 2px;
 }
 
@@ -76,10 +104,10 @@ button {
   left: -9999px;
   top: 0;
   z-index: 100;
-  background: var(--cipa-green);
-  color: var(--bg-white);
+  background: var(--cipa-green-bright);
+  color: #061C10;
   padding: 0.75rem 1.25rem;
-  font-weight: 600;
+  font-weight: 700;
   border-radius: 0 0 12px 0;
   text-decoration: none;
 }
@@ -92,212 +120,212 @@ button {
   width: 100%;
   max-width: 960px;
   margin-inline: auto;
-  padding-inline: 1rem;
+  padding-inline: 18px;
 }
 
 /* =========================================================
-   1. HERO INSPIRADO NO SANTINHO
+   1. HERO AZUL ESCURO (IDÊNTICO AO SITE 2)
    ========================================================= */
 .hero {
-  position: relative;
-  background-color: var(--bg-white);
-  overflow: hidden;
-}
-
-.hero-corner-accent {
-  position: absolute;
-  top: 232px;
-  right: 0;
-  width: 118px;
-  height: 150px;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.hero-corner-accent svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hero-inner {
-  position: relative;
-  z-index: 1;
+  background: linear-gradient(170deg, var(--navy-950) 0%, var(--navy-900) 100%);
+  color: var(--ink-on-dark);
+  padding-top: 12px;
 }
 
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding-top: 0.625rem;
-  padding-bottom: 0.5rem;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
-.brand-pair {
+.brand-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-white);
+  padding: 5px 11px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+}
+
+.brand-picture {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
 }
 
-.brand-logo img {
+.brand-logo {
   width: auto;
   object-fit: contain;
 }
 
-.brand-logo--cipa img {
-  height: 36px;
+.brand-logo--marilia {
+  height: 28px;
 }
 
-.brand-logo--marilia img {
-  height: 36px;
+.brand-logo--cipa {
+  height: 26px;
 }
 
 .brand-divider {
   width: 1px;
-  height: 24px;
-  background-color: var(--border-subtle);
+  height: 20px;
+  background: var(--mist-300);
   flex-shrink: 0;
 }
 
-.topbar-tag {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--cipa-green);
-  background-color: var(--bg-sage);
-  border: 1px solid rgba(0, 90, 43, 0.18);
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  white-space: nowrap;
-  flex-shrink: 0;
+.nav-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--bg-white);
+  font-family: var(--font-hero);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.nav-jump:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.5rem;
+  gap: 10px;
   align-items: end;
 }
 
 .hero-copy {
-  padding-top: 0.375rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
-.hero-name {
-  margin: 0 0 0.5rem;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.9rem, 8.2vw, 3.65rem);
-  line-height: 0.98;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-  color: var(--cipa-green);
-}
-
-.hero-sector {
-  display: inline-block;
-  margin: 0 0 0.625rem;
-  padding: 0.375rem 0.95rem;
-  border-radius: 999px;
-  background-color: var(--cipa-green);
-  color: var(--bg-white);
-  font-family: var(--font-display);
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-hero);
+  font-size: 0.78rem;
   font-weight: 700;
-  font-size: 0.875rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  line-height: 1.2;
+  color: var(--cipa-green-bright);
+}
+
+.kicker-marker {
+  width: 3px;
+  height: 14px;
+  background: var(--marilia-red);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.hero-title {
+  font-family: var(--font-hero);
+  font-size: clamp(2.1rem, 8.8vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--bg-white);
 }
 
 .hero-bio {
-  margin: 0 0 0.3rem;
   font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--ink-primary);
+  line-height: 1.48;
+  color: #E6EDF5;
   max-width: 34ch;
 }
 
-.hero-role {
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--cipa-green);
+.hero-actions {
+  margin-top: 4px;
 }
 
-.hero-media {
+.btn-hero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--cipa-green-bright);
+  color: #061C10;
+  font-family: var(--font-hero);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.btn-hero:hover {
+  background: #27DB7F;
+}
+
+.btn-hero:active {
+  transform: translateY(1px);
+}
+
+.hero-portrait-stage {
   position: relative;
   display: flex;
-  align-items: flex-end;
   justify-content: center;
-  margin-top: 0.25rem;
-  margin-bottom: -20px;
-  z-index: 2;
+  align-items: flex-end;
+  width: 100%;
+  min-height: 255px;
+  padding-top: 6px;
+  overflow: hidden;
 }
 
-.hero-picture {
+.portrait-backdrop {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(296px, 84%);
+  height: 88%;
+  background: radial-gradient(ellipse 80% 78% at 50% 42%, #1E385D 0%, #142742 75%, #0F2036 100%);
+  border-top-left-radius: 160px;
+  border-top-right-radius: 160px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  z-index: 0;
+}
+
+.portrait-picture {
   position: relative;
   z-index: 1;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  width: 100%;
 }
 
-.hero-portrait {
-  display: block;
+.portrait-img {
   width: auto;
-  max-width: min(68vw, 215px);
-  max-height: 225px;
   height: auto;
+  max-height: 268px;
   object-fit: contain;
   object-position: bottom center;
 }
 
-/* Faixa ondulada verde CIPA inspirada no santinho */
-.hero-wave-band {
-  position: relative;
-  z-index: 3;
-}
-
-.hero-wave-svg {
-  display: block;
-  width: 100%;
-  height: 36px;
-}
-
-.hero-wave-content {
-  background-color: var(--cipa-green);
-  color: var(--bg-white);
-  text-align: center;
-  padding: 0.25rem 0 1.25rem;
-}
-
-.hero-slogan-main {
-  margin: 0 0 0.125rem;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(1.625rem, 7vw, 2.75rem);
-  line-height: 1.05;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  color: var(--bg-white);
-}
-
-.hero-slogan-sub {
-  margin: 0;
-  font-size: clamp(1.0625rem, 4.4vw, 1.375rem);
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--bg-sage);
-}
-
 /* =========================================================
-   SEÇÕES COMPACTAS E RESPIRÁVEIS
+   SEÇÕES COMPACTAS E RESPIRÁVEIS (BASE SITE 3)
    ========================================================= */
 .section {
-  padding-block: 2rem;
+  padding-block: 1.875rem;
 }
 
 .section--white {
@@ -310,11 +338,35 @@ button {
 
 .section--closing {
   background-color: var(--bg-white);
-  padding-block: 2.25rem 1.75rem;
+  padding-block: 2rem 1.75rem;
+}
+
+.section-header {
+  margin-bottom: 1rem;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cipa-green);
+  margin-bottom: 6px;
+}
+
+.eyebrow-bar {
+  width: 16px;
+  height: 3px;
+  background: var(--cipa-green);
+  border-radius: 2px;
+  flex-shrink: 0;
 }
 
 .section-title {
-  margin: 0 0 1rem;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(1.375rem, 5.2vw, 1.875rem);
@@ -323,25 +375,29 @@ button {
   color: var(--ink-primary);
 }
 
+#conheca .section-title {
+  margin-bottom: 0.875rem;
+}
+
 /* =========================================================
-   2. 3 CARDS CLICÁVEIS CURTOS
+   2. CONHEÇA EM UM TOQUE (2 ABAS: QUEM SOU · PROPOSTAS)
    ========================================================= */
 .topic-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
   margin-bottom: 0.875rem;
 }
 
 .topic-tab {
   min-height: 48px;
-  padding: 0.5rem 0.375rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 14px;
   border: 1.5px solid var(--border-soft);
   background-color: var(--bg-white);
   color: var(--ink-primary);
   font-weight: 600;
-  font-size: clamp(0.875rem, 3.6vw, 0.9375rem);
+  font-size: 0.9375rem;
   line-height: 1.2;
   cursor: pointer;
   white-space: nowrap;
@@ -365,7 +421,7 @@ button {
   background-color: var(--bg-sage);
   border: 1px solid var(--border-soft);
   border-radius: 18px;
-  padding: 1.25rem 1.125rem;
+  padding: 1.125rem 1.125rem;
   box-shadow: var(--shadow-card);
   transition: opacity 0.16s ease;
 }
@@ -376,8 +432,8 @@ button {
   width: 44px;
   height: 4px;
   border-radius: 999px;
-  background-color: var(--cipa-fresh);
-  margin-bottom: 0.75rem;
+  background-color: var(--cipa-green);
+  margin-bottom: 0.65rem;
 }
 
 .topic-card.is-switching {
@@ -394,16 +450,13 @@ button {
 }
 
 .topic-points {
-  margin: 0;
-  padding: 0;
-  list-style: none;
   display: grid;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .topic-points li {
   position: relative;
-  padding-left: 1.25rem;
+  padding-left: 1.15rem;
   font-size: 1rem;
   line-height: 1.45;
   color: var(--ink-primary);
@@ -413,85 +466,134 @@ button {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.52em;
+  top: 0.54em;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background-color: var(--cipa-green);
 }
 
-/* =========================================================
-   3. 3 COMPROMISSOS RÁPIDOS + 1 FRASE DE CULTURA
-   ========================================================= */
-.commitments-list {
-  margin: 0 0 1.25rem;
-  padding: 0;
-  list-style: none;
-  display: grid;
+.topic-points--proposals {
   gap: 0.75rem;
 }
 
-.commitment-item {
-  display: grid;
-  grid-template-columns: 32px 1fr;
-  gap: 0.75rem;
-  align-items: center;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border-soft);
-}
-
-.commitment-item:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-.commitment-num {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: var(--cipa-green);
-  color: var(--bg-white);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.9375rem;
+.topic-proposal-item {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.commitment-text {
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--ink-primary);
-}
-
-.culture-quote {
-  margin: 0;
-  padding: 1rem 1.125rem;
-  background-color: var(--bg-white);
-  border-left: 4px solid var(--cipa-green);
-  border-radius: 0 14px 14px 0;
-}
-
-.culture-quote p {
-  margin: 0;
+.topic-proposal-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.0625rem;
-  line-height: 1.4;
+  font-size: 1rem;
+  line-height: 1.3;
   color: var(--ink-primary);
+}
+
+.topic-proposal-text {
+  font-size: 0.96875rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
 }
 
 /* =========================================================
-   4. FECHAMENTO & APOIO + RODAPÉ LIMPO
+   3. COMPROMISSOS NA CIPA (CARDS COM LINHAS E NÚMEROS VERDES)
+   ========================================================= */
+.commitments-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.commitment-row {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px 13px 18px;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.commitment-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background-color: var(--cipa-green);
+}
+
+.commitment-row__num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--cipa-green);
+  flex-shrink: 0;
+}
+
+.commitment-row__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.commitment-row__title {
+  font-family: var(--font-display);
+  font-size: 1.03125rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ink-primary);
+}
+
+.commitment-row__text {
+  font-size: 0.96875rem;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.culture-card {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.875rem;
+  padding: 13px 14px 13px 18px;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-display);
+  font-size: 1.03125rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--ink-primary);
+}
+
+.culture-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background-color: var(--cipa-green);
+}
+
+/* =========================================================
+   4. FECHAMENTO & APOIO + RODAPÉ LIMPO (BASE SITE 3)
    ========================================================= */
 .closing-box {
   text-align: center;
 }
 
 .closing-title {
-  margin: 0 0 1.125rem;
+  margin: 0 0 1rem;
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(1.375rem, 5.4vw, 2rem);
@@ -504,7 +606,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .btn {
@@ -564,8 +666,8 @@ button {
 .site-footer {
   background-color: var(--bg-sage);
   border-top: 1px solid var(--border-soft);
-  padding-top: 1.5rem;
-  padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  padding-top: 1.375rem;
+  padding-bottom: calc(1.75rem + env(safe-area-inset-bottom));
 }
 
 .footer-inner {
@@ -573,13 +675,23 @@ button {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .footer-logos {
   display: flex;
   align-items: center;
   gap: 0.625rem;
+}
+
+.footer-logo img {
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-logo--cipa img,
+.footer-logo--marilia img {
+  height: 36px;
 }
 
 .footer-note {
@@ -646,65 +758,17 @@ button {
 }
 
 /* =========================================================
-   TABLET & DESKTOP (>= 768px)
+   RESPONSIVO: TELAS ESTREITAS E TABLET / DESKTOP
    ========================================================= */
+@media (max-width: 375px) {
+  .container {
+    padding-inline: 14px;
+  }
+}
+
 @media (min-width: 768px) {
   .container {
     padding-inline: 2rem;
-  }
-
-  .topbar {
-    padding-top: 1rem;
-    padding-bottom: 0.75rem;
-  }
-
-  .brand-logo--cipa img,
-  .brand-logo--marilia img {
-    height: 44px;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1.08fr 0.92fr;
-    gap: 2rem;
-    align-items: end;
-  }
-
-  .hero-copy {
-    align-self: center;
-    padding-block: 1.5rem 2.25rem;
-  }
-
-  .hero-name {
-    font-size: clamp(2.75rem, 4.8vw, 3.85rem);
-  }
-
-  .hero-bio {
-    font-size: 1.125rem;
-  }
-
-  .hero-corner-accent {
-    top: 74px;
-    right: 0;
-    width: 220px;
-    height: 255px;
-  }
-
-  .hero-media {
-    margin-top: 0;
-    margin-bottom: -28px;
-  }
-
-  .hero-portrait {
-    max-width: 340px;
-    max-height: 390px;
-  }
-
-  .hero-wave-svg {
-    height: 52px;
-  }
-
-  .hero-wave-content {
-    padding: 0.375rem 0 1.75rem;
   }
 
   .section {
@@ -716,20 +780,21 @@ button {
   }
 
   .topic-card {
-    padding: 1.75rem 2rem;
+    padding: 1.625rem 2rem;
   }
 
-  .commitments-list {
-    gap: 0.875rem;
+  .topic-points--proposals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.125rem 1.5rem;
   }
 
-  .culture-quote {
-    padding: 1.25rem 1.5rem;
+  .footer-logo--cipa img,
+  .footer-logo--marilia img {
+    height: 42px;
   }
 
   .site-footer {
-    padding-top: 2rem;
-    padding-bottom: 5rem;
+    padding-block: 2rem 2.25rem;
   }
 
   .floating-share {
@@ -739,5 +804,67 @@ button {
 
   .toast {
     bottom: 84px;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding-top: 18px;
+  }
+
+  .topbar {
+    margin-bottom: 10px;
+  }
+
+  .brand-logo--marilia {
+    height: 34px;
+  }
+
+  .brand-logo--cipa {
+    height: 32px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 28px;
+    align-items: end;
+  }
+
+  .hero-copy {
+    padding-block: 36px 48px;
+    gap: 10px;
+  }
+
+  .hero-bio {
+    font-size: 1.125rem;
+  }
+
+  .hero-portrait-stage {
+    min-height: 380px;
+  }
+
+  .portrait-backdrop {
+    width: min(360px, 90%);
+  }
+
+  .portrait-img {
+    max-height: 400px;
+  }
+
+  .commitments-rows {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .commitment-row {
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 18px 18px 20px;
+  }
+
+  .culture-card {
+    margin-top: 16px;
+    padding: 16px 18px 16px 20px;
   }
 }

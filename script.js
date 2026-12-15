@@ -9,26 +9,33 @@
   const TOPICS = [
     {
       headline: 'Presença ativa no Setor Qualidade',
-      points: [
+      type: 'simple',
+      items: [
         'Estudante de Agronomia na rotina da Marília Nutri.',
         'Olhar atento aos detalhes de quem trabalha todo dia.',
         'Disposição real para ouvir todos os turnos com respeito.'
       ]
     },
     {
-      headline: 'Prevenção prática sem complicação',
-      points: [
-        'Canal aberto de escuta para dúvidas e alertas.',
-        'Atenção constante à sinalização, postura e EPIs.',
-        'Retorno claro sobre cada solicitação encaminhada.'
-      ]
-    },
-    {
-      headline: 'Todos têm voz na rotina da empresa',
-      points: [
-        'Ponte direta entre as equipes e as ações preventivas.',
-        'Prevenção de acidentes e combate firme ao assédio.',
-        'Acompanhamento de perto até a solução acontecer.'
+      headline: 'Atenção prática em cada rotina',
+      type: 'proposals',
+      items: [
+        {
+          title: 'EPIs com mais conforto',
+          text: 'Ouvir quem usa protetores, luvas e respiradores no turno para agilizar trocas.'
+        },
+        {
+          title: 'Máquinas, ruído e calor',
+          text: 'Acompanhar proteções, ventilação e pontos críticos na rotina de trabalho.'
+        },
+        {
+          title: 'Circulação, piso e iluminação',
+          text: 'Reforçar sinalização, espelhos e iluminação para evitar quedas e acidentes.'
+        },
+        {
+          title: 'Ergonomia e rotas seguras',
+          text: 'Conferir posturas, manter extintores e saídas livres, com diálogo aberto e respeitoso.'
+        }
       ]
     }
   ];
@@ -106,14 +113,14 @@
   }
 
   /* ---------------------------------------------------------
-     1. 3 Cards Clicáveis ("Quem sou" · "Propostas" · "Na CIPA")
+     1. 2 Abas Clicáveis ("Quem sou" · "Propostas")
      --------------------------------------------------------- */
   const topicTabs = Array.from(document.querySelectorAll('.topic-tab'));
   const topicPanel = document.getElementById('topic-panel');
   const topicHeadline = document.getElementById('topic-headline');
   const topicPoints = document.getElementById('topic-points');
 
-  function selectTopic(index) {
+  function selectTopic(index, focusTab = false) {
     const safeIndex = Math.max(0, Math.min(TOPICS.length - 1, index));
     const item = TOPICS[safeIndex];
 
@@ -121,8 +128,10 @@
       const active = idx === safeIndex;
       tab.classList.toggle('is-active', active);
       tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.setAttribute('tabindex', active ? '0' : '-1');
       if (active && topicPanel) {
         topicPanel.setAttribute('aria-labelledby', tab.id);
+        if (focusTab) tab.focus();
       }
     });
 
@@ -136,9 +145,25 @@
 
     if (topicPoints) {
       topicPoints.innerHTML = '';
-      item.points.forEach((point) => {
+      topicPoints.classList.toggle('topic-points--proposals', item.type === 'proposals');
+
+      item.items.forEach((entry) => {
         const li = document.createElement('li');
-        li.textContent = point;
+        if (typeof entry === 'string') {
+          li.textContent = entry;
+        } else {
+          li.className = 'topic-proposal-item';
+          const titleEl = document.createElement('span');
+          titleEl.className = 'topic-proposal-title';
+          titleEl.textContent = entry.title;
+
+          const textEl = document.createElement('span');
+          textEl.className = 'topic-proposal-text';
+          textEl.textContent = entry.text;
+
+          li.appendChild(titleEl);
+          li.appendChild(textEl);
+        }
         topicPoints.appendChild(li);
       });
     }
@@ -150,17 +175,46 @@
     });
   }
 
-  topicTabs.forEach((tab) => {
+  topicTabs.forEach((tab, idx) => {
     tab.addEventListener('click', () => {
-      const idx = Number(tab.getAttribute('data-topic-index'));
-      if (!Number.isNaN(idx)) {
-        selectTopic(idx);
+      const targetIdx = Number(tab.getAttribute('data-topic-index'));
+      if (!Number.isNaN(targetIdx)) {
+        selectTopic(targetIdx);
+      }
+    });
+
+    tab.addEventListener('keydown', (event) => {
+      let nextIdx = null;
+      if (event.key === 'ArrowRight') nextIdx = (idx + 1) % topicTabs.length;
+      if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + topicTabs.length) % topicTabs.length;
+      if (event.key === 'Home') nextIdx = 0;
+      if (event.key === 'End') nextIdx = topicTabs.length - 1;
+
+      if (nextIdx !== null) {
+        event.preventDefault();
+        selectTopic(nextIdx, true);
       }
     });
   });
 
   /* ---------------------------------------------------------
-     2. Compartilhar no WhatsApp & Copiar Link
+     2. Atalhos do Hero ("Propostas" / "Ver propostas")
+     --------------------------------------------------------- */
+  const proposalTriggers = Array.from(document.querySelectorAll('[data-open-proposals]'));
+  const conhecaSection = document.getElementById('conheca');
+
+  proposalTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      event.preventDefault();
+      selectTopic(1);
+      if (conhecaSection) {
+        conhecaSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ---------------------------------------------------------
+     3. Compartilhar no WhatsApp & Copiar Link
      --------------------------------------------------------- */
   const shareWhatsappBtn = document.getElementById('share-whatsapp-btn');
   const copyLinkBtn = document.getElementById('copy-link-btn');
@@ -179,33 +233,50 @@
   }
 
   /* ---------------------------------------------------------
-     3. Botão flutuante discreto após rolar além do hero
+     4. Botão flutuante discreto: oculto no Hero e no Fechamento
      --------------------------------------------------------- */
-  const heroEl = document.querySelector('.hero');
+  const heroEl = document.getElementById('hero');
+  const closingEl = document.getElementById('apoiar');
 
   if (heroEl && floatingWhatsappBtn) {
-    const setFloatingVisible = (visible) => {
-      floatingWhatsappBtn.classList.toggle('is-visible', visible);
-      floatingWhatsappBtn.setAttribute('aria-hidden', visible ? 'false' : 'true');
+    let heroVisible = true;
+    let closingVisible = false;
+
+    const syncFloatingVisibility = () => {
+      const shouldShow = !heroVisible && !closingVisible && window.scrollY > 40;
+      floatingWhatsappBtn.classList.toggle('is-visible', shouldShow);
+      floatingWhatsappBtn.setAttribute('aria-hidden', shouldShow ? 'false' : 'true');
+      floatingWhatsappBtn.setAttribute('tabindex', shouldShow ? '0' : '-1');
     };
 
-    setFloatingVisible(false);
+    syncFloatingVisibility();
 
     if ('IntersectionObserver' in window) {
-      const heroObserver = new IntersectionObserver(
+      const visibilityObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            setFloatingVisible(!entry.isIntersecting && window.scrollY > 40);
+            if (entry.target === heroEl) {
+              heroVisible = entry.isIntersecting;
+            } else if (entry.target === closingEl) {
+              closingVisible = entry.isIntersecting;
+            }
           });
+          syncFloatingVisibility();
         },
         { threshold: 0.08 }
       );
-      heroObserver.observe(heroEl);
+
+      visibilityObserver.observe(heroEl);
+      if (closingEl) visibilityObserver.observe(closingEl);
     } else {
       window.addEventListener(
         'scroll',
         () => {
-          setFloatingVisible(heroEl.getBoundingClientRect().bottom < 20);
+          heroVisible = heroEl.getBoundingClientRect().bottom > 20;
+          closingVisible = closingEl
+            ? closingEl.getBoundingClientRect().top < window.innerHeight
+            : false;
+          syncFloatingVisibility();
         },
         { passive: true }
       );

@@ -1,17 +1,17 @@
-# Giovana Tezolin — Candidata à CIPA • Marília Nutri (Opção 3)
+# Giovana Tezolin — Candidata à CIPA • Marília Nutri
 
-Landing page enxuta de campanha mobile-first inspirada diretamente no santinho de **Giovana Tezolin** (Setor Qualidade), candidata à **CIPA** na **Marília Nutri**.
+Landing page enxuta de campanha mobile-first para **Giovana Tezolin** (Setor Qualidade), candidata à **CIPA** na **Marília Nutri**.
 
 ## Estrutura em 4 Seções
 
-1. **Hero Inspirado no Santinho**: logos CIPA e Marília Nutri no topo, título forte **GIOVANA TEZOLIN**, selo estático **SETOR QUALIDADE**, bio (*"Estudante de Agronomia, com vontade de cuidar de quem trabalha."*) e retrato recortado ancorado sobre a faixa ondulada verde CIPA com o slogan **"TODOS TÊM VOZ — Basta alguém para ouvi-las!"**.
-2. **3 Cards Clicáveis Curtos**: navegação direta em uma linha (`Quem sou` · `Propostas` · `Na CIPA`) alternando um card único e enxuto.
-3. **3 Compromissos Rápidos + Cultura**: escuta aberta em todos os turnos, prevenção simples no dia a dia, ambiente seguro e respeitoso, acompanhados da frase de cultura da Marília Nutri.
-4. **Fechamento & Apoio**: chamada *"Vote Giovana Tezolin — CIPA Marília Nutri"*, botão **Compartilhar no WhatsApp** (`navigator.share` com fallback `wa.me`), link discreto **Copiar link** com toast e botão flutuante discreto exibido após rolar além do hero.
+1. **Hero Azul Escuro**: selo institucional Marília Nutri + CIPA, destaque para **Setor Qualidade**, título **GIOVANA TEZOLIN**, bio (*"Estudante de Agronomia, com vontade de cuidar de quem trabalha."*), CTA **Ver propostas** e foto recortada ancorada na base.
+2. **Conheça em um toque**: alternância direta entre **Quem sou** e **Propostas** (4 ações práticas unificadas para toda a rotina, sem divisão por setor).
+3. **Compromissos na CIPA**: 3 compromissos numerados (`01` a `03`) sob o slogan *"Todos têm voz — basta alguém para ouvi-las!"* e frase de cultura da Marília Nutri, padronizados em Verde CIPA.
+4. **Fechamento & Apoio Claro**: chamada *"Vote Giovana Tezolin — CIPA Marília Nutri"*, compartilhamento no WhatsApp, cópia de link com toast e botão flutuante discreto durante a leitura intermediária.
 
 ## Stack
 
 - HTML5 semântico (`index.html`)
-- Vanilla CSS (`style.css`) com Google Fonts (`Bricolage Grotesque` + `DM Sans`)
+- Vanilla CSS (`style.css`) com Google Fonts (`Outfit`, `Bricolage Grotesque`, `DM Sans`)
 - Vanilla JavaScript (`script.js`)
 - Publicação estática via GitHub Pages (`.nojekyll`)
