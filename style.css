@@ -698,6 +698,7 @@ ol {
   color: var(--bg-white);
   font-weight: 600;
   font-size: 0.875rem;
+  text-decoration: none;
   cursor: pointer;
   box-shadow: 0 8px 22px rgba(0, 90, 43, 0.28);
   opacity: 0;

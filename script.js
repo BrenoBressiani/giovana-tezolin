@@ -2,9 +2,6 @@
   'use strict';
 
   const CAMPAIGN_URL = 'https://brenobressiani.github.io/giovana-tezolin3/';
-  const SHARE_TITLE = 'Giovana Tezolin | Candidata à CIPA na Marília Nutri';
-  const SHARE_TEXT =
-    'Vote Giovana Tezolin na CIPA da Marília Nutri! Todos têm voz, basta alguém para ouvi-las!';
 
   const TOPICS = [
     {
@@ -85,31 +82,6 @@
     }
     document.body.removeChild(tempInput);
     showToast(ok ? 'Link copiado!' : 'Copie o endereço da barra do navegador.');
-  }
-
-  /* ---------------------------------------------------------
-     Share helper (Web Share API with WhatsApp fallback)
-     --------------------------------------------------------- */
-  async function shareCampaign() {
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: SHARE_TITLE,
-          text: SHARE_TEXT,
-          url: CAMPAIGN_URL
-        });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-      }
-    }
-
-    const fullMessage = `${SHARE_TEXT} ${CAMPAIGN_URL}`;
-    window.open(
-      `https://wa.me/?text=${encodeURIComponent(fullMessage)}`,
-      '_blank',
-      'noopener,noreferrer'
-    );
   }
 
   /* ---------------------------------------------------------
@@ -214,19 +186,10 @@
   });
 
   /* ---------------------------------------------------------
-     3. Compartilhar no WhatsApp & Copiar Link
+     3. Copiar Link & Botão Flutuante WhatsApp
      --------------------------------------------------------- */
-  const shareWhatsappBtn = document.getElementById('share-whatsapp-btn');
   const copyLinkBtn = document.getElementById('copy-link-btn');
   const floatingWhatsappBtn = document.getElementById('floating-whatsapp-btn');
-
-  if (shareWhatsappBtn) {
-    shareWhatsappBtn.addEventListener('click', shareCampaign);
-  }
-
-  if (floatingWhatsappBtn) {
-    floatingWhatsappBtn.addEventListener('click', shareCampaign);
-  }
 
   if (copyLinkBtn) {
     copyLinkBtn.addEventListener('click', copyCampaignLink);
